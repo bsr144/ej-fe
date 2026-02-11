@@ -1,0 +1,14 @@
+[
+    {
+        "denominator_id": 1,
+        "classInput": "input_denominasi50",
+        "value": 50000,
+        "description": "LIMA PULUH RIBU RUPIAH"
+    },
+    {
+        "denominator_id": 2,
+        "classInput": "input_denominasi100",
+        "value": 100000,
+        "description": "SERATUS RIBU RUPIAH"
+    }
+]

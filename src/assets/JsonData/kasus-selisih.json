@@ -1,0 +1,24 @@
+[
+    {
+        "id": "12748291",
+        "atm": "Kantor Sample Bank Cabang Utama Padang (ATM-2)",
+        "status": "Kasus Selisih",
+        "tgl": "01/02/2021, 09.30",
+        "saldoAwal": "Rp 50.000.000",
+        "saldoIsi": "Rp 50.000.000",
+        "saldoEJ": "Rp 50.000.000",
+        "saldoAkhir": "Rp 49.000.000",
+        "selisih": "Rp. 1.000.000"
+    },
+    {
+        "id": "12748292",
+        "atm": "Kantor Sample Bank Cabang Utama Padang (ATM-2)",
+        "status": "Kasus Selisih",
+        "tgl": "01/02/2021, 09.30",
+        "saldoAwal": "Rp 50.000.000",
+        "saldoIsi": "Rp 50.000.000",
+        "saldoEJ": "Rp 50.000.000",
+        "saldoAkhir": "Rp 49.000.000",
+        "selisih": "Rp. 1.000.000"
+    }
+]

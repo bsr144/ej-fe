@@ -1,0 +1,5 @@
+# Testing new apk golang image #9
+include:
+  - project: "ej/cicd"
+    ref: main
+    file: "/fe/fe.yml"

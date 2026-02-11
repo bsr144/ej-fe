@@ -1,0 +1,16 @@
+@font-face {
+    font-family: 'HelveticaNeue';
+    src: local('HelveticaNeue'), url('./assets/fonts/HelveticaNeue-Regular.ttf') format('truetype');
+    /*font-family: 'HelveticaNeueMedium';*/
+    src: local('HelveticaNeueMedium'), url('./assets/fonts/HelveticaNeue-Medium.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'HelveticaNeueItalic';
+    src: local('HelveticaNeueItalic'), url('./assets/fonts/HelveticaNeue-Italic.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'HelveticaNeueBold';
+    src: local('HelveticaNeueBold'), url('./assets/fonts/HelveticaNeue-Bold.ttf') format('truetype');
+}

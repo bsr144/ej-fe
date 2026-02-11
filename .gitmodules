@@ -1,0 +1,3 @@
+[submodule "cicd"]
+	path = cicd
+	url = https://ej-cicd-token-withwrite:glpat-WHJV41d8sBQy2yVQsxvp@code.asaba.co.id/ej/cicd.git
