@@ -121,8 +121,8 @@ const Table = (props) => {
         </thead>
         <tbody>
           {data?.length !== 0 ? (
-            data.map((item) => (
-              <tr key={item.id}>
+            data.map((item, rowIndex) => (
+              <tr key={item.id ?? rowIndex}>
                 {Object.keys(item).map((key) => {
                   if (key !== "id") {
                     if (stickyBodyLeft && stickyBodyLeft.includes(key)) {
