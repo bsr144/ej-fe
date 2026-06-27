@@ -168,13 +168,13 @@ const Sidebar = props => {
     }
 
     return (
-        <div className={`sidebar ${sidebarDrawer}`}>
+        <div className={`sidebar ${sidebarDrawer}`} role="navigation" aria-label="Menu utama">
             <div className="sidebar-logo">
-                <img src={require('../../assets/images/company-logo_2.png')} alt="Sample Bank" />
+                <img src={new URL('../../assets/images/company-logo_2.png', import.meta.url).href} alt="Sample Bank" />
             </div>
             {
                 sidebarItems.map((item, index) => (
-                    <Link to={item.route} key={index} onClick={onClickSidebar} className={item.class}>
+                    <Link to={item.route} key={index} onClick={onClickSidebar} className={item.class} aria-current={index === activeItem? 'page' : undefined}>
                         <SidebarItem
                             title={item.display_name}
                             icon={<item.Icon stroke={index === activeItem? '#FFFFFF' : '#687083'}/>}

@@ -1,7 +1,10 @@
 import * as actionTypes from '../actionTypes';
 
+const runtimeUrl = (typeof window !== 'undefined' && window._env_ && window._env_.BASE_URL) || '';
+const url = runtimeUrl && !runtimeUrl.startsWith('__') ? runtimeUrl : import.meta.env.VITE_BASE_URL;
+
 export const initialState = {
-    url: process.env.REACT_APP_BASE_URL,
+    url,
     pages: {
         dashboard: 'atm',
         konfigurasi: 'akun',

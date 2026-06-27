@@ -13,7 +13,7 @@ const Table = (props) => {
   const {
     tableConfig,
     meta,
-    onChange = () => console.log("onChange"),
+    onChange = () => {},
     columns,
     data,
     rightHeaderComponent,
@@ -79,7 +79,6 @@ const Table = (props) => {
         <thead>
           <tr>
             {columns.map((item, index) => {
-              // console.log('item', item.name === 'Nomor Resi');
               let showClick = item.onClick ? "table-header-th-onclick" : "";
               if (stickyLeft && stickyLeft.includes(index)) {
                 return (
@@ -165,6 +164,8 @@ const Table = (props) => {
                             }}
                             title={
                               <DeleteSvg
+                                role="img"
+                                aria-label="Hapus"
                                 style={{
                                   width: "20px",
                                 }}
@@ -212,20 +213,43 @@ const Table = (props) => {
               <ArrowLeftSvg
                 className="page-arrow-btn page-arrow-btn-left"
                 stroke={meta.page === 1 ? "#D1D5DC" : "#667AB3"}
+                role="button"
+                aria-label="Halaman sebelumnya"
+                aria-disabled={meta.page === 1}
+                tabIndex={meta.page === 1 ? -1 : 0}
                 onClick={
                   meta.page === 1 ? null : () => onChange("page", meta.page - 1)
                 }
+                onKeyDown={(e) => {
+                  if (meta.page !== 1 && (e.key === "Enter" || e.key === " ")) {
+                    e.preventDefault();
+                    onChange("page", meta.page - 1);
+                  }
+                }}
                 width={25}
                 height={25}
               />
               <ArrowRightSSvg
                 className="page-arrow-btn"
                 stroke={meta.page === meta.pagination ? "#D1D5DC" : "#667AB3"}
+                role="button"
+                aria-label="Halaman berikutnya"
+                aria-disabled={meta.page === meta.pagination}
+                tabIndex={meta.page === meta.pagination ? -1 : 0}
                 onClick={
                   meta.page === meta.pagination
                     ? null
                     : () => onChange("page", meta.page + 1)
                 }
+                onKeyDown={(e) => {
+                  if (
+                    meta.page !== meta.pagination &&
+                    (e.key === "Enter" || e.key === " ")
+                  ) {
+                    e.preventDefault();
+                    onChange("page", meta.page + 1);
+                  }
+                }}
                 width={25}
                 height={25}
               />

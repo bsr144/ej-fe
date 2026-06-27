@@ -1,5 +1,6 @@
 import React from 'react';
 import './page-404.css';
+import withRouter from '../../../shared/lib/withRouter';
 
 const Page404 = props => {
     return (
@@ -14,4 +15,4 @@ const Page404 = props => {
     )
 }
 
-export default Page404;
+export default withRouter(Page404);

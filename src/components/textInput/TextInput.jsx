@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { useId } from 'react';
 import './text-input.css';
 
 const TextInput = props => {
 
     const { lefticon, righticon, label, labelstyle, containerstyle, iconStyle, type } = props;
+
+    const generatedId = useId();
+    const inputId = props.id || generatedId;
 
     const classReadOnly = props.readOnly? 'textinput-read-only' : '';
     const classError = !props.valid && props.touched? 'textinput-container-error' : '';
@@ -20,15 +23,16 @@ const TextInput = props => {
     if(type && type === 'textarea'){
         return (
             <div>
-            {label && <label className="textinput-label" style={labelstyle}>{label}</label>}
+            {label && <label htmlFor={inputId} className="textinput-label" style={labelstyle}>{label}</label>}
                 <div className={`textinput-container ${classReadOnly} ${props.containerclassname} ${classError}`} style={containerstyle}>
                     {lefticon && (
                         <div className="textinput-lefticon" style={iconStyle}>
                             {lefticon}
                         </div>
                     )}
-                    <textarea 
+                    <textarea
                         {...props}
+                        id={inputId}
                         valid={null}
                         touched={null}
                         messageerror={null}
@@ -46,15 +50,16 @@ const TextInput = props => {
 
     return (
         <div>
-            {label && <label className="textinput-label" style={labelstyle}>{label}</label>}
+            {label && <label htmlFor={inputId} className="textinput-label" style={labelstyle}>{label}</label>}
             <div className={`textinput-container ${classReadOnly} ${props.containerclassname} ${classError}`} style={containerstyle}>
                 {lefticon && (
                     <div className="textinput-lefticon" style={iconStyle}>
                         {lefticon}
                     </div>
                 )}
-                <input 
+                <input
                     {...props}
+                    id={inputId}
                     valid={null}
                     touched={null}
                     messageerror={null}

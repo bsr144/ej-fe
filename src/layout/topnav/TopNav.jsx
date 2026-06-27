@@ -41,8 +41,17 @@ const Topnav = props => {
     return (
         <div className='topnav'>
             <div className="topnav__left">
-                <MenuSvg 
+                <MenuSvg
+                    role="button"
+                    aria-label="Buka menu"
+                    tabIndex={0}
                     onClick={props.onToggleDrawer}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            props.onToggleDrawer(e);
+                        }
+                    }}
                 />
             </div>
             <div className="topnav__right">
@@ -60,7 +69,7 @@ const Topnav = props => {
                         customToggle={() => (
                             <div className="topnav__right-user">
                                 <div className="topnav__right-user__image">
-                                    <img src={require('../../assets/images/user.png')} style={{background: 'red'}} alt="" />
+                                    <img src={new URL('../../assets/images/user.png', import.meta.url).href} style={{background: 'red'}} alt="" />
                                 </div>
                                 <div className="topnav_user">
                                     <div className="topnav_user_name">

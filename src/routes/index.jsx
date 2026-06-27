@@ -1,43 +1,72 @@
-import React from 'react';
-import { Switch, Route, Redirect } from 'react-router-dom';
+import React, { lazy, Suspense } from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 
 import Layout from '../layout/Layout';
-import Login from '../pages/auth/login/Login';
-import Confirmation from '../pages/auth/confirmation/Confirmation';
-import ForgotPassword from '../pages/auth/forgot-password/ForgotPassword';
-import NewPassword from '../pages/auth/new-password/NewPassword';
-// import Rekonsiliasi from "../pages/main/rekonsiliasi/Rekonsiliasi";
-// import ATM from "../pages/main/atm/ATM";
-// import InisiasiUlang from "../pages/main/inisiasi-ulang/InisiasiUlang";
-// import KasusSelisih from "../pages/main/kasus-selisih/KasusSelisih";
-import SentEmail from '../pages/auth/sent-email/SentEmail';
-import Logout from '../pages/auth/Logout';
+import Loader from '../components/loader/Loader';
 import Page404 from '../pages/other/Page404/Page404';
-import Dashboard from '../pages/main/dashboard/Dashboard';
-import Konfigurasi from '../pages/main/konfigurasi/Konfigurasi';
-import Master from '../pages/main/master/Master';
-import Rekonsiliasi from '../pages/main/rekonsiliasi/Rekonsiliasi';
-import DetailATM from '../pages/main/atm/DetailATM';
-import DetailRekonsiliasi from '../pages/main/rekonsiliasi/DetailRekonsiliasi';
-import DetailReplenishment from '../pages/main/inisiasi-ulang/DetailReplenishment';
-import FormInisiasiUlang from '../pages/main/inisiasi-ulang/FormInisiasiUlang';
-import LaporanInisiasiUlang from '../pages/main/inisiasi-ulang/LaporInisasiUlang';
-import InputATM from '../pages/main/atm/InputATM';
-import InformasiAkun from '../pages/main/konfigurasi/InformasiAkun';
-import InputUser from '../pages/main/user/InputUser';
-import AddNotesReplenisment from '../pages/main/kasus-selisih/AddNotesReplenisment';
-import DokumenRekonsiliasi from '../pages/main/rekonsiliasi/DokumenRekonsiliasi';
-import DetailFileRekon from '../pages/main/rekonsiliasi/DetailFileRekon';
-import UnggahStatement from '../pages/main/unggah/UnggahStatement';
-import RekonsiliasiDokumen from '../pages/main/rekonsiliasi/RekonsiliasiDokumen';
-import RekonsiliasiDokumenTgl from '../pages/main/rekonsiliasi/RekonsiliasiDokumenTgl';
-import RekonsiliasiDokumenATM from '../pages/main/rekonsiliasi/RekonsiliasiDokumenATM';
-import RekonsiliasiDokumenFail from '../pages/main/rekonsiliasi/RekonsiliasiDokumenFail';
-import InputBranch from '../pages/main/branch/InputBranch';
-import UnggahLogEJ from '../pages/main/logEJ/UnggahLogEJ';
-import ExportLogEJ from '../pages/main/logEJ/ExportLogEJ';
-import Monitoring from '../pages/main/monitoring/Monitoring';
+const Login = lazy(() => import('../features/auth/pages/Login'));
+const Confirmation = lazy(() => import('../features/auth/pages/Confirmation'));
+const ForgotPassword = lazy(() =>
+  import('../features/auth/pages/ForgotPassword')
+);
+const NewPassword = lazy(() => import('../features/auth/pages/NewPassword'));
+const SentEmail = lazy(() => import('../features/auth/pages/SentEmail'));
+const Logout = lazy(() => import('../features/auth/pages/Logout'));
+const Dashboard = lazy(() => import('../features/dashboard/pages/Dashboard'));
+const Konfigurasi = lazy(() =>
+  import('../features/konfigurasi/pages/Konfigurasi')
+);
+const Master = lazy(() => import('../features/master/pages/Master'));
+const DetailATM = lazy(() => import('../features/atm/pages/DetailATM'));
+const DetailRekonsiliasi = lazy(() =>
+  import('../features/reconciliation/pages/DetailRekonsiliasi')
+);
+const DetailReplenishment = lazy(() =>
+  import('../features/replenishment/pages/DetailReplenishment')
+);
+const FormInisiasiUlang = lazy(() =>
+  import('../features/replenishment/pages/FormInisiasiUlang')
+);
+const LaporanInisiasiUlang = lazy(() =>
+  import('../features/replenishment/pages/LaporanInisiasiUlang')
+);
+const InputATM = lazy(() => import('../features/atm/pages/InputATM'));
+const InformasiAkun = lazy(() =>
+  import('../features/konfigurasi/pages/InformasiAkun')
+);
+const InputUser = lazy(() => import('../features/master/pages/InputUser'));
+const AddNotesReplenisment = lazy(() =>
+  import('../features/replenishment/pages/AddNotesReplenisment')
+);
+const DokumenRekonsiliasi = lazy(() =>
+  import('../features/reconciliation/pages/DokumenRekonsiliasi')
+);
+const DetailFileRekon = lazy(() =>
+  import('../features/reconciliation/pages/DetailFileRekon')
+);
+const UnggahStatement = lazy(() =>
+  import('../features/logej/pages/UnggahStatement')
+);
+const RekonsiliasiDokumen = lazy(() =>
+  import('../features/reconciliation/pages/RekonsiliasiDokumen')
+);
+const RekonsiliasiDokumenTgl = lazy(() =>
+  import('../features/reconciliation/pages/RekonsiliasiDokumenTgl')
+);
+const RekonsiliasiDokumenATM = lazy(() =>
+  import('../features/reconciliation/pages/RekonsiliasiDokumenATM')
+);
+const RekonsiliasiDokumenFail = lazy(() =>
+  import('../features/reconciliation/pages/RekonsiliasiDokumenFail')
+);
+const InputBranch = lazy(() => import('../features/master/pages/InputBranch'));
+const UnggahLogEJ = lazy(() => import('../features/logej/pages/UnggahLogEJ'));
+const ExportLogEJ = lazy(() => import('../features/logej/pages/ExportLogEJ'));
+const Monitoring = lazy(() => import('../features/monitoring/pages/Monitoring'));
+const ReconciliationList = lazy(() =>
+  import('../features/reconciliation/pages/ReconciliationList')
+);
 
 const Router = (props) => {
   const token = useSelector((state) => state.auth.token);
@@ -46,131 +75,144 @@ const Router = (props) => {
 
   if (!token || !profile) {
     return (
-      <Switch>
-        <Route path='/' exact component={Login} />
-        <Route path='/login' exact component={Login} />
-        <Route path='/confirmation' exact component={Confirmation} />
-        <Route path='/forgot-password' exact component={ForgotPassword} />
-        <Route path='/new-password' exact component={NewPassword} />
-        <Route path='/sent-email' exact component={SentEmail} />
-        {!isFirstLoggedIn && window.location.pathname === '/login' ? (
-          <Redirect to='/' />
-        ) : null}
-        <Route path='*' component={Page404} />
-      </Switch>
+      <Suspense fallback={<Loader show />}>
+        <Routes>
+          <Route path='/' element={<Login />} />
+          <Route path='/login' element={<Login />} />
+          <Route path='/confirmation' element={<Confirmation />} />
+          <Route path='/forgot-password' element={<ForgotPassword />} />
+          <Route path='/new-password' element={<NewPassword />} />
+          <Route path='/sent-email' element={<SentEmail />} />
+          {/*
+            v5 unauth block had a bare conditional navigate guarded by
+            (!isFirstLoggedIn AND pathname === '/login') placed after the explicit
+            '/login' route. Because v5 picked the first matching route, the explicit
+            '/login' always won and that conditional was unreachable (dead in v5).
+            It is relocated, NOT deleted, into the fallthrough element below — which
+            only renders when no explicit path matched. For any unmatched path the
+            original guard pathname === '/login' is false by definition, so this
+            always resolves to Page404, identical to the v5 observable behavior.
+          */}
+          <Route
+            path='*'
+            element={
+              !isFirstLoggedIn && window.location.pathname === '/login' ? (
+                <Navigate to='/' replace />
+              ) : (
+                <Page404 />
+              )
+            }
+          />
+        </Routes>
+      </Suspense>
     );
   }
 
   return (
     <Layout profile={profile}>
-      {profile.roleId === 3 ? (
-        <Switch>
-          <Route path='/' exact component={Konfigurasi} />
+      <Suspense fallback={<Loader show />}>
+        {profile.roleId === 3 ? (
+        <Routes>
+          <Route path='/' element={<Konfigurasi />} />
           {/* <Route path="/dashboard" exact component={Dashboard} /> */}
-          <Route path='/configuration' exact component={Konfigurasi} />
-          <Route path='/master' exact component={Master} />
-          <Route path='/unggah-log-ej' exact component={UnggahLogEJ} />
-          <Route path='/monitoring' exact component={Monitoring} />
+          <Route path='/configuration' element={<Konfigurasi />} />
+          <Route path='/master' element={<Master />} />
+          <Route path='/unggah-log-ej' element={<UnggahLogEJ />} />
+          <Route path='/monitoring' element={<Monitoring />} />
           {/* <Route path="/rekonsiliasi" exact component={Rekonsiliasi} /> */}
-          <Route path='/atm/:id' exact component={DetailATM} />
-          <Route path='/add-atm' exact component={InputATM} />
-          <Route path='/edit-atm/:id' exact component={InputATM} />
-          <Route path='/user/:id' exact component={DetailATM} />
-          <Route path='/add-user' exact component={InputUser} />
-          <Route path='/edit-user' exact component={InputUser} />
-          <Route path='/edit-user/:id' exact component={InputUser} />
-          <Route
-            path='/rekonsiliasi/:id'
-            exact
-            component={DetailRekonsiliasi}
-          />
-          <Route
-            path='/replenishment/:id'
-            exact
-            component={DetailReplenishment}
-          />
+          <Route path='/atm/:id' element={<DetailATM />} />
+          <Route path='/add-atm' element={<InputATM />} />
+          <Route path='/edit-atm/:id' element={<InputATM />} />
+          <Route path='/user/:id' element={<DetailATM />} />
+          <Route path='/add-user' element={<InputUser />} />
+          <Route path='/edit-user' element={<InputUser />} />
+          <Route path='/edit-user/:id' element={<InputUser />} />
+          <Route path='/rekonsiliasi/:id' element={<DetailRekonsiliasi />} />
+          <Route path='/replenishment/:id' element={<DetailReplenishment />} />
           <Route
             path='/inisiasi-ulang/form-inisiasi-ulang'
-            exact
-            component={FormInisiasiUlang}
+            element={<FormInisiasiUlang />}
           />
           <Route
             path='/inisiasi-ulang/lapor-inisiasi-ulang'
-            exact
-            component={LaporanInisiasiUlang}
+            element={<LaporanInisiasiUlang />}
           />
-          <Route path='/logout' exact component={Logout} />
-          <Route path='/add-branch' exact component={InputBranch} />
-          {isFirstLoggedIn ? <Redirect to='/' /> : null}
-          <Route path='*' component={Page404} />
-        </Switch>
-      ) : (
-        <Switch>
-          <Route path='/' exact component={Dashboard} />
-          <Route path='/dashboard' exact component={Dashboard} />
-          <Route path='/profile' exact component={InformasiAkun} />
-          <Route path='/rekonsiliasi' exact component={Rekonsiliasi} />
-          <Route path='/atm/:id' exact component={DetailATM} />
-          <Route path='/add-atm' exact component={InputATM} />
-          <Route path='/edit-atm/:id' exact component={InputATM} />
-          <Route path='/export-log-ej' exact component={ExportLogEJ} />
+          <Route path='/logout' element={<Logout />} />
+          <Route path='/add-branch' element={<InputBranch />} />
+          {/*
+            v5 roleId===3 block had a bare conditional navigate guarded by
+            isFirstLoggedIn, placed after all explicit routes and before the
+            fallthrough. In v5 it was only reachable when no explicit path
+            matched (a would-be 404): when isFirstLoggedIn it sent such unmatched
+            paths to '/' instead of Page404. Relocated, NOT deleted, into the
+            fallthrough element below so explicit routes still win first and only
+            truly-unmatched paths are affected — identical to the v5 behavior.
+          */}
           <Route
-            path='/rekonsiliasi/:id'
-            exact
-            component={DetailRekonsiliasi}
+            path='*'
+            element={
+              isFirstLoggedIn ? <Navigate to='/' replace /> : <Page404 />
+            }
           />
+        </Routes>
+      ) : (
+        <Routes>
+          <Route path='/' element={<Dashboard />} />
+          <Route path='/dashboard' element={<Dashboard />} />
+          <Route path='/profile' element={<InformasiAkun />} />
+          <Route path='/rekonsiliasi' element={<ReconciliationList />} />
+          <Route path='/atm/:id' element={<DetailATM />} />
+          <Route path='/add-atm' element={<InputATM />} />
+          <Route path='/edit-atm/:id' element={<InputATM />} />
+          <Route path='/export-log-ej' element={<ExportLogEJ />} />
+          <Route path='/rekonsiliasi/:id' element={<DetailRekonsiliasi />} />
           <Route
             path='/rekonsiliasi-document/:id'
-            exact
-            component={DokumenRekonsiliasi}
+            element={<DokumenRekonsiliasi />}
           />
-          <Route
-            path='/detail-file-rekon/:id'
-            exact
-            component={DetailFileRekon}
-          />
-          <Route
-            path='/replenishment/:id'
-            exact
-            component={DetailReplenishment}
-          />
-          <Route
-            path='/rekonsiliasi-dokumen'
-            exact
-            component={RekonsiliasiDokumen}
-          />
+          <Route path='/detail-file-rekon/:id' element={<DetailFileRekon />} />
+          <Route path='/replenishment/:id' element={<DetailReplenishment />} />
+          <Route path='/rekonsiliasi-dokumen' element={<RekonsiliasiDokumen />} />
           <Route
             path='/rekonsiliasi-dokumen/:tgl'
-            exact
-            component={RekonsiliasiDokumenTgl}
+            element={<RekonsiliasiDokumenTgl />}
           />
           <Route
             path='/rekonsiliasi-dokumen/:tgl/:id'
-            exact
-            component={RekonsiliasiDokumenATM}
+            element={<RekonsiliasiDokumenATM />}
           />
           <Route
             path='/rekonsiliasi-dokumen-fail/:tgl/:id'
-            exact
-            component={RekonsiliasiDokumenFail}
+            element={<RekonsiliasiDokumenFail />}
           />
-          <Route path='/unggah-statement' exact component={UnggahStatement} />
-          <Route path='/add-notes/:id' exact component={AddNotesReplenisment} />
+          <Route path='/unggah-statement' element={<UnggahStatement />} />
+          <Route path='/add-notes/:id' element={<AddNotesReplenisment />} />
           <Route
             path='/inisiasi-ulang/form-inisiasi-ulang'
-            exact
-            component={FormInisiasiUlang}
+            element={<FormInisiasiUlang />}
           />
           <Route
             path='/inisiasi-ulang/lapor-inisiasi-ulang'
-            exact
-            component={LaporanInisiasiUlang}
+            element={<LaporanInisiasiUlang />}
           />
-          <Route path='/logout' exact component={Logout} />
-          {isFirstLoggedIn ? <Redirect to='/' /> : null}
-          <Route path='*' component={Page404} />
-        </Switch>
-      )}
+          <Route path='/logout' element={<Logout />} />
+          {/*
+            v5 non-admin block had the same bare conditional navigate guarded by
+            isFirstLoggedIn after all explicit routes and before the fallthrough.
+            Same semantics as the roleId===3 branch above: only reachable for
+            unmatched paths, where isFirstLoggedIn sends them to '/' instead of
+            Page404. Relocated, NOT deleted, into the fallthrough element so
+            explicit routes still win first — identical to the v5 behavior.
+          */}
+          <Route
+            path='*'
+            element={
+              isFirstLoggedIn ? <Navigate to='/' replace /> : <Page404 />
+            }
+          />
+        </Routes>
+        )}
+      </Suspense>
     </Layout>
   );
 };

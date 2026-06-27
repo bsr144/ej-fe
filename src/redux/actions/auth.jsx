@@ -1,5 +1,7 @@
 import axios from 'axios';
 
+import http from '../../shared/lib/http';
+
 import * as actionTypes from "../actionTypes";
 
 export const authenticate = (userId, token) => {
@@ -42,21 +44,14 @@ export const changeFirstLoggedIn = (isFirstLoggedIn) => {
 }
 
 export const login = (email, password, rememberMe) => {
-    return async (dispatch, getState) => {
+    return async (dispatch) => {
         try{
-            const url = getState().config.url;
-
-            const response = await axios.post(
-                `${url}/auth/login`,
+            const response = await http.post(
+                `/auth/login`,
                 {
                     email: email,
                     password: password,
                     is_remembered_flag: rememberMe
-                },
-                {
-                    headers: {
-                        'Content-Type': 'application/json'
-                    }
                 }
             );
 
@@ -80,11 +75,10 @@ export const login = (email, password, rememberMe) => {
 export const getProfile = (authToken) => {
     return async (dispatch, getState) => {
         try{
-            const url = getState().config.url;
             const token = authToken? authToken : getState().auth.token;
 
-            const response = await axios.get(
-                `${url}/me/profile`,
+            const response = await http.get(
+                `/me/profile`,
                 {
                     headers: {
                         'Content-Type': 'application/json',
@@ -126,9 +120,6 @@ export const getProfile = (authToken) => {
             let message = 'Internal Server Error';
             if(error.response){
                 if(error.response.data.errors){
-                    if(error.response.data.errors[0].code === 1009){
-                        dispatch(logout());
-                    }
                     message = error.response.data.errors[0].message;
                 }
             }else{

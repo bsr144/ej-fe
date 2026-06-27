@@ -39,7 +39,7 @@ const DropdownNotif = props => {
                 </div>
                 <div className="notify-item" onClick={onClickNotificatioItem}>
                     <div className="notify-img-container">
-                        <img className="notify-img" alt="info-notif" src={require('../../assets/images/notif-success.png')}/>
+                        <img className="notify-img" alt="info-notif" src={new URL('../../assets/images/notif-success.png', import.meta.url).href}/>
                     </div>
                     <div className="notify-info">
                         <div className="notify-info-header">
@@ -53,7 +53,7 @@ const DropdownNotif = props => {
                 </div>
                 <div className="notify-item" onClick={onClickNotificatioItem}>
                     <div className="notify-img-container">
-                        <img className="notify-img" alt="info-notif" src={require('../../assets/images/notif-error.png')}/>
+                        <img className="notify-img" alt="info-notif" src={new URL('../../assets/images/notif-error.png', import.meta.url).href}/>
                     </div>
                     <div className="notify-info">
                         <div className="notify-info-header">
@@ -67,7 +67,7 @@ const DropdownNotif = props => {
                 </div>
                 <div className="notify-item" onClick={onClickNotificatioItem}>
                     <div className="notify-img-container">
-                        <img className="notify-img" alt="info-notif" src={require('../../assets/images/notif-success.png')}/>
+                        <img className="notify-img" alt="info-notif" src={new URL('../../assets/images/notif-success.png', import.meta.url).href}/>
                     </div>
                     <div className="notify-info">
                         <div className="notify-info-header">
@@ -81,7 +81,7 @@ const DropdownNotif = props => {
                 </div>
                 <div className="notify-item" onClick={onClickNotificatioItem}>
                     <div className="notify-img-container">
-                        <img className="notify-img" alt="info-notif" src={require('../../assets/images/notif-warning.png')}/>
+                        <img className="notify-img" alt="info-notif" src={new URL('../../assets/images/notif-warning.png', import.meta.url).href}/>
                     </div>
                     <div className="notify-info">
                         <div className="notify-info-header">
