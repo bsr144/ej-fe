@@ -1,3 +1,4 @@
 # https://www.robotstxt.org/robotstxt.html
+# Internal authenticated dashboard — keep it out of search indexes.
 User-agent: *
-Disallow:
+Disallow: /

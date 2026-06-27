@@ -1,6 +1,11 @@
 node_modules
 .env
+.env.local
 .DS_Store
 .idea
 
+# Vite build output (vite.config.ts outDir) — must never be committed
+/build
+# legacy yarn artifacts — project is on npm (package-lock.json) now
 *.yarn
+yarn.lock
