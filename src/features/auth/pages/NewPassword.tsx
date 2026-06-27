@@ -1,4 +1,4 @@
-import '../../../pages/auth/new-password/new-password.css';
+import '../styles/new-password.css';
 import Button from '../../../components/button/Button';
 
 const NewPassword = () => {

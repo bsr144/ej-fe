@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
-import '../../../pages/main/rekonsiliasi/rekonsiliasi-dokumen.css';
+import '../../../shared/styles/rekonsiliasi-dokumen.css';
 
 import Loader from '../../../components/loader/Loader';
 import DatePicker from '../../../components/datepicker/DatePicker';

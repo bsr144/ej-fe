@@ -10,7 +10,7 @@ import {
   formatRupiah,
 } from '../../../helpers/functionFormat';
 import { useReconDocByDate } from '../api/useReconDocByDate';
-import '../../../pages/main/rekonsiliasi/rekonsiliasi-dokumen.css';
+import '../../../shared/styles/rekonsiliasi-dokumen.css';
 import { useDocumentTitle } from '../../../shared/lib/useDocumentTitle';
 
 const RekonsiliasiDokumenTgl = () => {

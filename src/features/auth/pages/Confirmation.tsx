@@ -1,4 +1,4 @@
-import '../../../pages/auth/confirmation/confirmation.css';
+import '../styles/confirmation.css';
 
 const Confirmation = () => {
   return (

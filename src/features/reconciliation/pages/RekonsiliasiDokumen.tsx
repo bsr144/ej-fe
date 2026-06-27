@@ -13,7 +13,7 @@ import { dropdownFunction } from '../../../helpers/functionEJ';
 import { formatRupiah } from '../../../helpers/functionFormat';
 import { useAllAtmList } from '../api/useAllAtmList';
 import { useReconDocByDateRange } from '../api/useReconDocByDateRange';
-import '../../../pages/main/rekonsiliasi/rekonsiliasi-dokumen.css';
+import '../../../shared/styles/rekonsiliasi-dokumen.css';
 import { useDocumentTitle } from '../../../shared/lib/useDocumentTitle';
 
 interface MonthOption {

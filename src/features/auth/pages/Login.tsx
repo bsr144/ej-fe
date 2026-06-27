@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import '../../../pages/auth/login/login.css';
+import '../styles/login.css';
 import { ReactComponent as MailSvg } from '../../../assets/icons/mail.svg';
 import { ReactComponent as LockSvg } from '../../../assets/icons/lock.svg';
 import Button from '../../../components/button/Button';

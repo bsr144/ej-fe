@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import TextInput from '../../../components/textInput/TextInput';
-import '../../../pages/main/branch/InputBranch.css';
+import '../styles/InputBranch.css';
 import Button from '../../../components/button/Button';
 
 interface BranchValue {

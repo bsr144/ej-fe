@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import '../../../pages/main/inisiasi-ulang/lapor-inisiasiulang.css';
+import '../styles/lapor-inisiasiulang.css';
 
 import Card from '../../../components/card/Card';
 import Button from '../../../components/button/Button';

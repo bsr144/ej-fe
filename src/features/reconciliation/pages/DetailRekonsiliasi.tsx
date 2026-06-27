@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import '../../../pages/main/rekonsiliasi/detail-rekonsiliasi.css';
+import '../styles/detail-rekonsiliasi.css';
 
 import Card from '../../../components/card/Card';
 import StatusLabel from '../../../components/statuslabel/StatusLabel';

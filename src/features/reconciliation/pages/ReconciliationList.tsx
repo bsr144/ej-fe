@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import '../../../pages/main/rekonsiliasi/rekonsiliasi.css';
+import '../styles/rekonsiliasi.css';
 
 import Table from '../../../components/table/Table';
 import Button from '../../../components/button/Button';

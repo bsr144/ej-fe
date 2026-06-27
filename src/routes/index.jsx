@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 
 import Layout from '../layout/Layout';
 import Loader from '../components/loader/Loader';
-import Page404 from '../pages/other/Page404/Page404';
+import Page404 from '../shared/components/Page404/Page404';
 const Login = lazy(() => import('../features/auth/pages/Login'));
 const Confirmation = lazy(() => import('../features/auth/pages/Confirmation'));
 const ForgotPassword = lazy(() =>

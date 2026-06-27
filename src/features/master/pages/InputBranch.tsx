@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import '../../../pages/main/branch/InputBranch.css';
+import '../styles/InputBranch.css';
 import Loader from '../../../components/loader/Loader';
 import Alert from '../../../components/alert/Alert';
 import Card from '../../../components/card/Card';

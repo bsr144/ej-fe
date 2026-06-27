@@ -24,7 +24,7 @@ import AtmInfoCard from '../components/AtmInfoCard';
 import DocumentFilterBar from '../components/DocumentFilterBar';
 import ReconActionBar from '../components/ReconActionBar';
 import ReconDetailModalBody from '../components/ReconDetailModalBody';
-import '../../../pages/main/rekonsiliasi/rekonsiliasi-dokumen.css';
+import '../../../shared/styles/rekonsiliasi-dokumen.css';
 import { useDocumentTitle } from '../../../shared/lib/useDocumentTitle';
 
 interface Option {

@@ -10,7 +10,7 @@ import { ReactComponent as PrintSvg } from '../../../assets/icons/print.svg';
 import Modal from '../../../components/modal/Modal';
 import { BlobProvider, Document, Page, Text, View } from '@react-pdf/renderer';
 import { useReconFailed } from '../api/useReconFailed';
-import '../../../pages/main/rekonsiliasi/rekonsiliasi-dokumen.css';
+import '../../../shared/styles/rekonsiliasi-dokumen.css';
 import { useDocumentTitle } from '../../../shared/lib/useDocumentTitle';
 
 interface TableConfig {

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import '../../../pages/main/inisiasi-ulang/detail-replenishment.css';
+import '../styles/detail-replenishment.css';
 
 import Card from '../../../components/card/Card';
 import TextInput from '../../../components/textInput/TextInput';

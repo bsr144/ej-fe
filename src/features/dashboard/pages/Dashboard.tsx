@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import '../../../pages/main/dashboard/dashboard.css';
+import '../styles/dashboard.css';
 
 import DashboardAtm from '../components/DashboardAtm';
 import DashboardKasusSelisih from '../components/DashboardKasusSelisih';

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import '../../../pages/main/atm/input-atm.css';
+import '../styles/input-atm.css';
 
 import Loader from '../../../components/loader/Loader';
 import Alert from '../../../components/alert/Alert';

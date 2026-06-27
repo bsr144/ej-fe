@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import '../../../pages/auth/forgot-password/forgot-password.css';
+import '../styles/forgot-password.css';
 import { ReactComponent as MailSvg } from '../../../assets/icons/mail.svg';
 import Button from '../../../components/button/Button';
 

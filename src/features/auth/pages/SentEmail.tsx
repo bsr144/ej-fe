@@ -1,4 +1,4 @@
-import '../../../pages/auth/sent-email/sent-email.css';
+import '../styles/sent-email.css';
 
 const SentEmail = () => {
   return (

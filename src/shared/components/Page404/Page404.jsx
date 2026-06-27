@@ -1,6 +1,6 @@
 import React from 'react';
 import './page-404.css';
-import withRouter from '../../../shared/lib/withRouter';
+import withRouter from '../../lib/withRouter';
 
 const Page404 = props => {
     return (

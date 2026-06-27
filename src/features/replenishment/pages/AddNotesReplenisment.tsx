@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import '../../../pages/main/kasus-selisih/detail-rekonsiliasi.css';
+import '../styles/detail-rekonsiliasi.css';
 
 import Card from '../../../components/card/Card';
 import StatusLabel from '../../../components/statuslabel/StatusLabel';

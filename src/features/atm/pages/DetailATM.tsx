@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import '../../../pages/main/atm/detail-atm.css';
+import '../styles/detail-atm.css';
 
 import Loader from '../../../components/loader/Loader';
 import Alert from '../../../components/alert/Alert';
