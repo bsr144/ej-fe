@@ -1,0 +1,16 @@
+# Shrink the Docker build context (Dockerfile COPYs '.' then runs npm ci + build).
+# Do NOT add docker-entrypoint.sh / nginx / Dockerfile — the build COPYs those.
+node_modules
+build
+.git
+.gitignore
+.github
+.vscode
+.idea
+coverage
+docs
+deploy
+*.log
+.env
+.env.*
+!.env.example

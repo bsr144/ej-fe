@@ -1,0 +1,4 @@
+# generated / host-local — never commit
+artifacts/
+.env
+.env.prev
